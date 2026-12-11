@@ -24,3 +24,11 @@
 - **Por que E2E:** o teste faz o papel do usuário. Abre o navegador, marca os sabores e a borda e confere o que aparece no carrinho. Passa pela tela, pela API e pelas regras.
 - **Técnica:** achar os elementos pelo que a pessoa vê (`getByRole`) e conferir o preço na linha da pizza (`listitem`), não no subtotal.
 - **Windows:** o `npm run test:e2e` não sobe o servidor porque a config usa `PORT=3100 npm start`, que só funciona no Linux/Mac.
+
+# Notas de estudo: Fluxo D (Status e cancelamento)
+
+## D1
+
+- **Regra R9:** o pedido segue recebido → preparando → saiu → entregue, uma etapa por vez, sem pular. Entregue ou cancelado não avança.
+- **Por que unitário:** chama a função pura `proximoStatus` direto, sem servidor e sem navegador.
+- **Técnica:** confere cada passo da sequência separado. Se um passo estiver errado, o teste mostra qual foi.
