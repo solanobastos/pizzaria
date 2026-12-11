@@ -9,3 +9,9 @@
 - A regra R7 determina que cupons inválidos devem ser rejeitados.
 - É um teste de integração porque verifica a comunicação entre a API e as regras de negócio.
 - Utilizamos a técnica de teste negativo, esperando que a API retorne HTTP 400 ao receber um cupom inválido.
+
+## C3
+
+- A regra R8 permite utilizar cada cupom apenas uma vez por telefone, e sua reutilização deve retornar HTTP 409.
+- O teste de integração utiliza a mesma instância da aplicação para preservar o histórico entre as requisições.
+- O teste verifica tanto o caminho de sucesso quanto o caminho de erro.
