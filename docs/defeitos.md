@@ -47,3 +47,18 @@ A severidade sempre vem com o **porquê**: quem é afetado, com que frequência 
 | Resultado obtido | <o que o app fez> |
 | Evidência | <saída do teste, print ou resposta da API> |
 | Severidade | <crítica, alta, média ou baixa> e por quê |
+
+## DEF-01: Total do pedido não considera o desconto do cupom PIZZA10
+
+| Campo | Preenchimento |
+| --- | --- |
+| Item da checklist | C4 |
+| Teste que expõe | `tests/e2e/cupom.spec.js`, "C4: pedido de 2 Quatro queijos com PIZZA10 mostra desconto R$ 10,40 e total R$ 93,60 (R6, R7, R11)" |
+| Regra violada | R6 |
+| Passos para reproduzir | 1. Acessar a página inicial. 2. Adicionar duas pizzas de Quatro Queijos sem borda recheada. 3. Acessar o carrinho. 4. Informar um telefone que ainda não utilizou o cupom. 5. Informar o cupom `PIZZA10`. 6. Confirmar o pedido e verificar o desconto e o total apresentados. |
+| Resultado esperado | Desconto de R$ 10,40, frete grátis e total de R$ 93,60, conforme a R6: total = subtotal − desconto + frete. |
+| Resultado obtido | A tela apresenta corretamente o desconto de R$ 10,40, porém exibe o total de R$ 104,00. |
+| Evidência | Falha na linha 19 de `tests/e2e/cupom.spec.js`, durante a execução de `npx playwright test cupom --headed`. Expected pattern: /93,60/. Received string: "R$ 104,00". |
+| Severidade | **alta**: afeta o fluxo principal de compra, apresentando ao cliente um total R$ 10,40 superior ao esperado. A frequência de ocorrência em outros pedidos ainda não foi verificada. |
+
+---

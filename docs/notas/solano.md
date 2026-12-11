@@ -15,3 +15,9 @@
 - A regra R8 permite utilizar cada cupom apenas uma vez por telefone, e sua reutilização deve retornar HTTP 409.
 - O teste de integração utiliza a mesma instância da aplicação para preservar o histórico entre as requisições.
 - O teste verifica tanto o caminho de sucesso quanto o caminho de erro.
+
+## C4
+
+- A R6 determina que o total deve considerar o subtotal, o desconto e o frete.
+- O teste E2E simula a jornada do cliente pelo navegador, desde a montagem da pizza até a confirmação do pedido.
+- Um teste correto deve permanecer vermelho quando o comportamento observado diverge da especificação.
