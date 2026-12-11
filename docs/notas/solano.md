@@ -3,3 +3,9 @@
 - A regra R7 determina que o cupom PIZZA10 concede 10% de desconto sobre o subtotal.
 - O teste é unitário porque verifica a função calcularDesconto isoladamente, sem servidor ou navegador.
 - O resultado esperado é calculado com base na especificação, e não no comportamento da aplicação.
+
+## C2
+
+- A regra R7 determina que cupons inválidos devem ser rejeitados.
+- É um teste de integração porque verifica a comunicação entre a API e as regras de negócio.
+- Utilizamos a técnica de teste negativo, esperando que a API retorne HTTP 400 ao receber um cupom inválido.
