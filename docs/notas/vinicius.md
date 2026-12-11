@@ -32,3 +32,9 @@
 - **Regra R9:** o pedido segue recebido → preparando → saiu → entregue, uma etapa por vez, sem pular. Entregue ou cancelado não avança.
 - **Por que unitário:** chama a função pura `proximoStatus` direto, sem servidor e sem navegador.
 - **Técnica:** confere cada passo da sequência separado. Se um passo estiver errado, o teste mostra qual foi.
+
+## D2
+
+- **Regra R10:** o cliente só pode cancelar o pedido enquanto ele está "recebido". Cancelar um pedido recebido devolve `200` e o status vira "cancelado".
+- **Por que integração:** o teste precisa de um pedido que já exista. Cria o pedido pela API e cancela pela API, juntando rota, regra e os dados guardados na memória.
+- **Técnica: caminho feliz.** Confere a situação em que a regra permite cancelar. O D3 confere o outro lado, quando não pode.
