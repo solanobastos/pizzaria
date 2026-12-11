@@ -10,3 +10,9 @@
 - O teste é unitário porque verifica isoladamente a função calcularFrete.
 - Utilizamos um teste de valor-limite para verificar o comportamento exatamente no limite de R$ 80,00.
 - Uma falha indica divergência entre o resultado esperado pela especificação e o resultado observado.
+
+## B3
+
+- A regra R4 limita os pedidos a no máximo 10 pizzas.
+- O teste é de integração porque realiza uma requisição HTTP POST e verifica a resposta da API.
+- Utilizamos Supertest para enviar dados à rota e verificar o status HTTP 400.

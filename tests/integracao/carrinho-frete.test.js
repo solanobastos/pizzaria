@@ -8,5 +8,16 @@ describe("Fluxo B: Carrinho e frete (integração)", () => {
     app = criarApp();
   });
 
-  test.todo("B3: POST /api/pedidos com 11 pizzas devolve 400 (R4)");
+  test("B3: POST /api/pedidos com 11 pizzas devolve 400 (R4)", async () => {
+  const pizzas = Array.from({ length: 11 }, () => ({
+    sabor: "Calabresa",
+    quantidade: 1
+  }));
+
+  const response = await request(app)
+    .post("/api/pedidos")
+    .send({ pizzas });
+
+  expect(response.status).toBe(400);
+});
 });
