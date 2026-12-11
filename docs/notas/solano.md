@@ -21,3 +21,9 @@
 - A R6 determina que o total deve considerar o subtotal, o desconto e o frete.
 - O teste E2E simula a jornada do cliente pelo navegador, desde a montagem da pizza até a confirmação do pedido.
 - Um teste correto deve permanecer vermelho quando o comportamento observado diverge da especificação.
+
+## D4
+
+- A regra R10 permite cancelar um pedido somente quando seu status é recebido.
+- O teste E2E verifica a jornada do usuário pelo navegador, incluindo a atualização do status e o desaparecimento do botão de cancelar.
+- A técnica utilizada é a transição de estados, verificando o comportamento antes e depois do cancelamento.
