@@ -17,3 +17,10 @@
 - **Regra R1 + respostas de erro:** uma pizza com 4 sabores está fora da R1, então a API devolve `400` (dado inválido).
 - **Por que integração:** testa as peças juntas. O pedido entra pela rota, passa pela regra de validação e volta como resposta HTTP. Confere se a API realmente usa a regra.
 - **Técnica: caminho de erro.** O pedido fica certo em tudo (telefone, 1 pizza), menos no que está sendo testado. Assim o `400` só pode vir da R1.
+
+## A4
+
+- **Regras R2 + R3:** Calabresa (R$ 42,00) + Portuguesa (R$ 48,00) vale o mais caro, R$ 48,00. A borda soma R$ 8,00, então a pizza custa R$ 56,00 (`5600`).
+- **Por que E2E:** o teste faz o papel do usuário. Abre o navegador, marca os sabores e a borda e confere o que aparece no carrinho. Passa pela tela, pela API e pelas regras.
+- **Técnica:** achar os elementos pelo que a pessoa vê (`getByRole`) e conferir o preço na linha da pizza (`listitem`), não no subtotal.
+- **Windows:** o `npm run test:e2e` não sobe o servidor porque a config usa `PORT=3100 npm start`, que só funciona no Linux/Mac.
