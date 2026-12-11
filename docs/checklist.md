@@ -58,5 +58,5 @@ Cada fluxo já tem um arquivo pronto em cada pasta: `montar-pizza` (A), `carrinh
 | --- | --- | --- | --- | --- |
 | D1 | Unitário | `proximoStatus` segue recebido → preparando → saiu → entregue | R9 | ✅ |
 | D2 | Integração | Cancelar um pedido recebido devolve `200` com status "cancelado" | R10 | ✅ |
-| D3 | Integração | Cancelar um pedido que saiu para entrega devolve `409` | R10 | |
+| D3 | Integração | Cancelar um pedido que saiu para entrega devolve `409` | R10 | ❌ DEF-02 |
 | D4 | E2E | Fazer um pedido pela tela e cancelar: o status vira "cancelado" e o botão de cancelar some | R10 | |

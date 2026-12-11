@@ -62,3 +62,16 @@ A severidade sempre vem com o **porquê**: quem é afetado, com que frequência 
 | Severidade | **alta**: afeta o fluxo principal de compra, apresentando ao cliente um total R$ 10,40 superior ao esperado. A frequência de ocorrência em outros pedidos ainda não foi verificada. |
 
 ---
+
+## DEF-02: pedido que saiu para entrega ainda pode ser cancelado
+
+| Campo | Preenchimento |
+| --- | --- |
+| Item da checklist | D3 |
+| Teste que expõe | `tests/integracao/status.test.js`, "D3: cancelar um pedido que saiu para entrega devolve 409 (R10)" |
+| Regra violada | R10 |
+| Passos para reproduzir | 1. Criar um pedido (`POST /api/pedidos`, status "recebido"). 2. Avançar duas vezes (`POST /api/pedidos/1/avancar`): o status fica "saiu". 3. Cancelar (`POST /api/pedidos/1/cancelar`). |
+| Resultado esperado | `409`: pela R10, o cliente só pode cancelar enquanto o pedido está "recebido" |
+| Resultado obtido | `200`: o pedido que já saiu para entrega foi cancelado |
+| Evidência | `expected 200 to be 409` no `npm test`; o 2º `avancar` devolveu status "saiu" antes do cancelamento |
+| Severidade | **crítica**: a pizza já foi feita e o motoboy já saiu, mas o pedido é cancelado e a pizzaria fica com o prejuízo. Qualquer cliente pode fazer isso em qualquer pedido a caminho |

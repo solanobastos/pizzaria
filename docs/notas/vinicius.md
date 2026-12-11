@@ -38,3 +38,10 @@
 - **Regra R10:** o cliente só pode cancelar o pedido enquanto ele está "recebido". Cancelar um pedido recebido devolve `200` e o status vira "cancelado".
 - **Por que integração:** o teste precisa de um pedido que já exista. Cria o pedido pela API e cancela pela API, juntando rota, regra e os dados guardados na memória.
 - **Técnica: caminho feliz.** Confere a situação em que a regra permite cancelar. O D3 confere o outro lado, quando não pode.
+
+## D3
+
+- **Regra R10 + respostas de erro:** um pedido em "saiu" não pode mais ser cancelado. A API deve devolver `409` (conflito: o dado está certo, mas a situação não permite). `400` seria para dado errado.
+- **Por que integração:** usa várias rotas em sequência (criar, avançar, avançar, cancelar), e o pedido fica guardado entre as chamadas.
+- **Técnica: caminho de erro com pré-condição conferida.** Antes de cancelar, o teste confere que o status é mesmo "saiu". Assim, se der vermelho, o problema está no cancelamento, não no avanço.
+- **Resultado: vermelho → DEF-02.** O teste foi conferido contra a R10 e está certo, então fica vermelho e o defeito é registrado. Nunca se "conserta" o teste para ficar verde.
