@@ -27,3 +27,9 @@
 - A regra R10 permite cancelar um pedido somente quando seu status é recebido.
 - O teste E2E verifica a jornada do usuário pelo navegador, incluindo a atualização do status e o desaparecimento do botão de cancelar.
 - A técnica utilizada é a transição de estados, verificando o comportamento antes e depois do cancelamento.
+
+## B4
+
+- A R5 determina que pedidos com subtotal igual ou superior a R$ 80,00 possuem frete grátis.
+- A R11 garante que os valores apresentados na interface correspondam aos calculados pela API.
+- O teste E2E simula a utilização do carrinho pelo cliente e verifica o frete e o total apresentados.
